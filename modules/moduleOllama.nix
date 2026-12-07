@@ -5,18 +5,31 @@
 	# services.nextjs-ollama-llm-ui.enable = true;
 	users.users.ollama.extraGroups = [ "video" "render" ]; # this is important, this gives ollama relevant permissions to use the gpu
 	services.ollama = {
-		enable     = true;
-		syncModels = true; # prunes models that are not listed in loadModels
+		enable = true;
+    environmentVariables = {
+      acceleration = "rocm"; # "rocm" for AMD # "cuda" for NVIDIA
+      OLLAMA_CONTEXT_LENGTH = "65536"; # 65536 32768
+      OLLAMA_FLASH_ATTENTION = "1";
+      OLLAMA_KV_CACHE_TYPE = "q8_0"; # f16 q8_0 q4_0
+      OLLAMA_KEEP_ALIVE = "5m";
+    };
+		# syncModels = true; # prunes models that are not listed in loadModels
 		loadModels = [
 			# "qwen3.8:27b"			#
 			# "deepseek-r1:14b"		#
 			# "deepseek-coder:1.3b"	# 776 MB
 			# "deepseek-coder:6.7b"	#
 			# "deepseek-coder-v2:16b"	#
-			"bonsai-2:2b"
-			"bonsai-2:4b"
-			"bonsai-2:9b"
-			"bonsai-2:27b"
+			# "bonsai-2:2b"
+			# "bonsai-2:4b"
+			# "bonsai-2:9b"
+			# "bonsai-2:27b"
+			# "frob/ternary-bonsai-2.5:27b"
+			# "llama3.1:8b"
+			# "inkling-2-mini:26b-a5b"
+			# "eriktonon/qwen3-coder-uncensored:30b"
+			# "ripple-preview:65b"
+			# "hf.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Qwen4-35B-A3B-Uncensored-AD-IQ2_XS.gguf"
 		];
 
 		# OPTIONAL: Enable GPU acceleration (Uncomment the one you need)

@@ -8,7 +8,7 @@
 	environment.systemPackages = with pkgs; [ ];
 	environment.budgie.excludePackages = with pkgs; [
     mate.mate-terminal
-    # vlc
+    vlc
 	];
 	i18n.inputMethod = {
 		type = "fcitx5";

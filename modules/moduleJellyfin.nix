@@ -727,5 +727,6 @@ in
     127.0.0.1 forgejo.${domain}
   '';
 
+  networking.firewall.enable = true;
   networking.firewall.allowedTCPPorts = [ 25 80 443 ];
 }

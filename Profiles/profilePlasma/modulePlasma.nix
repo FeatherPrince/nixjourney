@@ -12,6 +12,13 @@
 	programs.kde-pim.enable = true;
 	# xdg.portal.extraPortals = [ xdg-desktop-portal-kde ];
 
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    # plasma-browser-integration
+    konsole
+    # elisa
+    kwallet
+    dolphin
+  ];
 	environment.systemPackages = with pkgs; [
 		kdePackages.kcalc
 		kdePackages.kde-gtk-config

@@ -9,6 +9,9 @@
 
 {
 	imports = [
+	../../Profiles/profilePlasma/modulePlasma.nix
+	# ../../Profiles/profileBudgie/moduleBudgie.nix
+	# ../../Profiles/profileCosmic/moduleCosmic.nix
 	# include NixOS-WSL modules
 	# inputs.nixos-wsl.nixosModules.default
 	# <nixos-wsl/modules>
@@ -20,7 +23,9 @@
 	# ./modules/moduleNextcloud.nix
 	./hardware-configuration.nix
 	# ../../modules/moduleJellyfin.nix
+	# ../../modules/moduleLlama-cpp.nix
 	../../modules/moduleOllama.nix
+	../../modules/printer.nix
 	../../modules/moduleOpenTabletDriver.nix
 	../../modules/modulePkgs.nix
 	../../modules/modulePrograms.nix
@@ -28,7 +33,6 @@
 	../../modules/moduleAppimage.nix
 	../../modulesShared/modulesSystem/locale.nix
 	../../modulesShared/modulesSystem/fonts.nix
-	../../Profiles/profilePlasma/modulePlasma.nix
 	];
   ### home block
   # https://github.com/nix-community/home-manager
@@ -54,6 +58,7 @@
     persistent = true;                     # run a missed job at next boot (default is true)
     randomizedDelaySec = "45min";          # spread out the start time
   };
+  programs.nix-ld.enable  = true;
 
   services.gvfs.enable    = true;          # Mount, trash, and other functionalities
   services.tumbler.enable = true;          # Thumbnail support for images
@@ -91,9 +96,6 @@
   security.sudo.extraConfig = "
     Defaults pwfeedback
   ";
-
-  boot.initrd.kernelModules = [ "amdgpu" ]; # "i915", "nouveau", "nvidia" etc.
-  hardware.enableRedistributableFirmware = true;
 
   console = {
     earlySetup = true;
@@ -137,8 +139,10 @@
     MESA_VK_DEVICE_SELECT = "1002:7590"; # "{vendorID}:{deviceID}" from `vulkaninfo --summary`
     # MESA_VK_DEVICE_SELECT_FORCE_DEFAULT_DEVICE = "1"; # this hides all gpus but the selected ones from vulkan, still visible to the kernel
   };
+  boot.kernelParams = [ "amdgpu.ppfeaturemask=0xffffffff" ]; # enables external fan controls
+  boot.initrd.kernelModules = [ "amdgpu" ]; # "i915", "nouveau", "nvidia" etc.
+  hardware.enableRedistributableFirmware = true;
 
-	# Bootloader.
 	boot.loader.systemd-boot.enable = true;
 	boot.loader.efi.canTouchEfiVariables = true;
 
@@ -188,7 +192,7 @@
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
 	# use latest kernel version
-	boot.kernelPackages = pkgs.linuxPackages_latest;
+	boot.kernelPackages = pkgs.linuxPackages_latest; # pkgs.linuxPackages_latest pkgs.linuxPackages
 
 	# This value determines the NixOS release from which the default
 	# settings for stateful data, like file locations and database versions

@@ -5,6 +5,7 @@
 	# services.nextjs-llama-cpp-llm-ui.enable = true;
 	# users.users.llama-cpp.extraGroups = [ "video" "render" ]; # this is important, this gives llama-cpp relevant permissions to use the gpu
 	environment.systemPackages = [ pkgs.llama-cpp-rocm ];
+	services.llama-swap.enable = true;
 	services.llama-cpp = {
 		# settings.host = "127.0.0.1";
 		# settings.port = 8080;
@@ -23,11 +24,13 @@
 		# group = config.services.llama-cpp.user;
 		settings = {
       # host = "0.0.0.0";          # Allow access from localhost and your local network
-      # port = 8080;
-      model = "/var/lib/llama-cpp/models/Ternary-Bonsai-2-27B-PQ2_0.gguf";
+      port = 10080;
+      # model = "/var/lib/llama-cpp/models/Ternary-Bonsai-2-27B-PQ2_0.gguf";
+      # model = "/var/lib/llama-cpp/models/Ternary-Bonsai-2-27B-PQ2_0.gguf";
       "n-gpu-layers" = 999;      # Offload all layers to your AMD GPU (equivalent to -ngl 999)
-      "ctx-size" = 32768;        # Context size (lower → freed VRAM + faster tokens/s)
+      "ctx-size" = 32768;        # Context size (lower → freed VRAM + faster tokens/s)         32768 16384 8192
       "n-threads" = 16;          # all logical threads on the 9700X
+      # llama serve --agent -hf prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0
 		};
 	};
 

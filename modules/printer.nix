@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   services.avahi = {
@@ -12,6 +12,8 @@
     drivers = with pkgs; [
       cups-filters
       cups-browsed
+      # cups-printer-driver-gutenprint
+      # sane
     ];
   };
 }

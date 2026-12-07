@@ -1,15 +1,44 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
+let
+	# Discord 1.0.171 removed the legacy module updater, and the new updater
+	# doesn't understand the Nix store's module layout. It then fails to load
+	# discord_desktop_core ("Cannot find module"). Point the runtime straight
+	# at the store modules and disable the updater. NixOS/nixpkgs#587050.
+	discordFixed = pkgs.discord.override {
+		unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
+			nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.jq ];
+			postInstall = (old.postInstall or "") + ''
+				for app in $out/opt/*/; do
+					jq --arg root "''${app}modules" \
+						'. + { disableUpdater: true, localModulesRoot: $root }' \
+						"$app/resources/build_info.json" > build_info.json
+					install -m444 build_info.json "$app/resources/build_info.json"
+				done
+			'';
+		});
+	};
+in
 {
 	programs.firefox.enable = true;
 	environment.systemPackages = with pkgs; [
 	# this sounds like a reasonable way of splitting packages: cli, tui, gui, plugin, daemon/service and commands (coreutils, etc)
 	# clarification of classification, tui is any INTERACTIVE application that runs in a cli, cli just returns an output
 	# where should services go? into their own category?
+	##############
+	# ai servers #
+	##############
+	# vllm
+	# llama-cpp
 	#######
 	# cli #
 	#######
 	# kbd
+	inputs.hypriv.packages.${pkgs.system}.default
+	handlr-regex          # mime edit
+	desktop-file-utils    #
+	xdg-utils             #
+	unrar-free            # rar extractor
 	wl-clipboard          #
 	inotify-tools         #
 	sox                   #
@@ -81,8 +110,8 @@
 	# tuios                 #
 	# ncdu	    		        # ncurses disk utility
 	gdu			    	        # disk utility written in go
-	# amdtop              #
-	nvtopPackages.full    #
+	amdtop                #
+	nvtop                 # used to be called nvtopPackages.full
 	netop                 #
 	rocmPackages.rocminfo #
 	rocmPackages.rocm-smi #
@@ -109,9 +138,13 @@
 	broot                 # fzf with a file tree
 	skim                  # fzf but faster
 	television            # fzf with a preview
+	opencode
 	#######
 	# gui #
 	#######
+	opencode-desktop
+	# lmstudio           # opencode is just better
+	# lmstudio-bionic    # opencode is just better
 	obsidian             #
 	# neovide              # neovim but in gui mode
 	xev                  # x11 event view
@@ -127,12 +160,12 @@
 	# kitty              # terminal emulator
 	bitwarden-desktop    # password manager
 	dirbuster            #
-	discord              #
+	discordFixed         # discord, patched to load modules from the Nix store
 	inkscape             # vector graphics
 	gimp                 # raster graphics
 	drawy                # whiteboard
 	krita                # raster graphics
-	mypaint              # raster graphics
+	# mypaint              # raster graphics
 	blender              # 3d modeling, animation, etc
 	kdePackages.kdenlive
 	obs-studio           # screen capture and livestreaming softwre
@@ -155,6 +188,10 @@
 	# keepass
 	# keepassxc
 
+	###########
+	# linters #
+	###########
+	yamllint
 	#########
 	# games # installing games through the package manager is ill advised because then the game version depends on the pacage manager
 	#########
@@ -163,10 +200,22 @@
 	###########
 	# plugins #
 	###########
-	];
 	#########################
 	# appimage dependencies # this doesn't work, not sure how to use it, fixed by applying overrides to the appimage package
 	#########################
 	# programs.nix-ld.enable = true;
 	# programs.nix-ld.libraries = with pkgs; [ libgpg-error openal ];
+	################
+	# random stuff #
+	################
+	# prometeus
+	# loki
+	# mimir
+	# tempo
+	# grafana
+	# wireguard
+	##### TESTING
+	# lact
+	# coolercontrol.coolercontrol-gui
+	];
 }

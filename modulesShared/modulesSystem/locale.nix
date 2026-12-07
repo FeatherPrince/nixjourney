@@ -2,8 +2,10 @@
 
 
 {
-	time.hardwareClockInLocalTime = false;
-	time.timeZone = "Europe/Warsaw";
+	time.hardwareClockInLocalTime = false;           # if set to `false` it offsets UTC time by the timezone offset
+	# time.timeZone = "Europe/Warsaw";               # Europe/Warsaw
+	# time.timeZone = lib.mkDefault "Europe/Warsaw"; # fallback when automatic-timezoned is disabled/unavailable
+	services.automatic-timezoned.enable = true;      # automatic timezone based on location, updates every ~10km traveled using GeoClue
 
 	# Select internationalisation properties.
 	i18n.defaultLocale = "en_US.UTF-8";
