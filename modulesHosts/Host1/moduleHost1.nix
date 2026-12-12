@@ -51,12 +51,20 @@
   };
   ###
 
-  nix.gc = {
-    automatic = true;                      # enables a systemd timer that runs the garbage collector on a schedule.
-    dates = "daily";                       # dates sets how often it runs. It uses systemd calendar syntax, so "daily", "weekly", "Sun 03:00", etc. all work.
-    options = "--delete-older-than 28d";   # options is passed to nix-collect-garbage. --delete-older-than 30d removes old system generations (and their now-unreferenced store paths) older than 30 days. Without it, only store paths that are already unreferenced get deleted, and old generations keep everything they use alive.
-    persistent = true;                     # run a missed job at next boot (default is true)
-    randomizedDelaySec = "45min";          # spread out the start time
+  nix = {
+    gc = {
+      automatic = true;                      # enables a systemd timer that runs the garbage collector on a schedule.
+      dates = "daily";                       # dates sets how often it runs. It uses systemd calendar syntax, so "daily", "weekly", "Sun 03:00", etc. all work.
+      options = "--delete-older-than 28d";   # options is passed to nix-collect-garbage. --delete-older-than 30d removes old system generations (and their now-unreferenced store paths) older than 30 days. Without it, only store paths that are already unreferenced get deleted, and old generations keep everything they use alive.
+      persistent = true;                     # run a missed job at next boot (default is true)
+      randomizedDelaySec = "45min";          # spread out the start time
+    };
+    optimise = {
+      automatic = true;                      # enables a systemd timer that runs the garbage collector on a schedule.
+      dates = "daily";                       # dates sets how often it runs. It uses systemd calendar syntax, so "daily", "weekly", "Sun 03:00", etc. all work.
+      persistent = true;                     # run a missed job at next boot (default is true)
+      randomizedDelaySec = "45min";          # spread out the start time
+    };
   };
   programs.nix-ld.enable  = true;
 
