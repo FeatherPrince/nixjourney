@@ -36,10 +36,10 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal     = "wezterm"
+local terminal     = "kitty"
 local fileManager  = "dolphin"
 local menu         = "hyprlauncher"
-local desktopShell = "wayle shell"
+-- local desktopShell = "wayle shell" -- superseded by dux-shell (started via systemd)
 
 
 -------------------
@@ -52,7 +52,7 @@ local desktopShell = "wayle shell"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-  hl.exec_cmd(desktopShell)
+--   hl.exec_cmd(desktopShell) -- dux-shell is started by its systemd user service
 --   hl.exec_cmd("nm-applet")
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 end)
@@ -302,8 +302,21 @@ hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- Keep the bind handles so they can be disabled while the active window is fullscreen:
+-- Hyprland always un-fullscreens a window when a drag/resize starts, there is no option for it.
+local dragBind   = hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+local resizeBind = hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+local function syncFullscreenBinds()
+    local win = hl.get_active_window()
+    local fs  = win ~= nil and win.fullscreen ~= nil and win.fullscreen ~= 0
+    dragBind:set_enabled(not fs)
+    resizeBind:set_enabled(not fs)
+end
+
+hl.on("window.active",     syncFullscreenBinds)
+hl.on("window.fullscreen", syncFullscreenBinds)
+syncFullscreenBinds()
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
