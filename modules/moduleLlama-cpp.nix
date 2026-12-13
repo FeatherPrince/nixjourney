@@ -4,9 +4,15 @@ let
 	# ROCm build; llama-swap launches/stops it on demand instead of running a
 	# permanently loaded server from boot.
 	llama-server = lib.getExe' pkgs.llama-cpp-rocm "llama-server";
+	# Path to locally stored GGUF models, shared with llama-swap and opencode
+	llamaModelsPath = "/var/lib/llama-models";
 in
 {
 	environment.systemPackages = [ pkgs.llama-cpp-rocm ];
+
+	# Export the llama models path as an environment variable so opencode
+	# and other tools can discover local models
+	environment.variables.LLAMA_MODELS_DIR = llamaModelsPath;
 
 	services.llama-swap = {
 		enable = true;
@@ -15,7 +21,7 @@ in
 
 			models."Ternary-Bonsai-2.5-27b" = { # https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF
 				env = [ "HIP_VISIBLE_DEVICES=0" "ROCR_VISIBLE_DEVICES=0" ];
-				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf -ngl 999 -c 32768 -t 16 --spec-type draft-mtp --spec-draft-n-max 2 --no-webui";
+				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf -ngl 999 -c 65536 -t 16 --spec-type draft-mtp --spec-draft-n-max 2 --no-webui";
 			};
 
 			models."qwen4-35b-a3b-ISTA-DASLab" = { # https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
@@ -25,7 +31,7 @@ in
 
 			models."qwen4-35b-a3b-ora" = { # https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF
 				env = [ "HIP_VISIBLE_DEVICES=0" "ROCR_VISIBLE_DEVICES=0" ];
-				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf -ngl 999 -c 32768 -t 8 --alias qwen4-35b-a3b-ora --no-webui";
+				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf -ngl 999 -c 65536 -t 8 --alias qwen4-35b-a3b-ora --no-webui";
 			};
 
 			# models."qwen4-35b-a3b-ISTA-DASLab" = { # https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF

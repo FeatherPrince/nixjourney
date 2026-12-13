@@ -102,6 +102,34 @@
     };
   };
 
+
+  programs.opencode = {
+     enable = true;
+     settings = {
+       provider.llama-swap = {
+         npm = "@ai-sdk/openai-compatible";
+         name = "llama-swap (local)";
+         options.baseURL = "http://localhost:8080/v1";
+         models = {
+           "Ternary-Bonsai-2.5-27b" = {
+             name = "Ternary Bonsai 2.5 27B";
+             limit = { context = 32768; output = 8192; };
+           };
+           "qwen4-35b-a3b-ISTA-DASLab" = {
+             name = "Qwen4 35B A3B (ISTA-DASLab)";
+             limit = { context = 32768; output = 8192; };
+           };
+           "qwen4-35b-a3b-ora" = {
+             name = "Qwen4 35B A3B (ora)";
+             limit = { context = 65536; output = 8192; };
+           };
+         };
+       };
+       model = "llama-swap/qwen4-35b-a3b-ISTA-DASLab";
+       small_model = "llama-swap/qwen4-35b-a3b-ISTA-DASLab";
+     };
+	};
+
   programs.yt-dlp.enable = true;
   # programs.yt-dlp.extraConfig = ''-P $(xdg-user-dir VIDEOS)/yt-dlp''; # this works, just not when used in the config
 }
