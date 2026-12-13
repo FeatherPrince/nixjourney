@@ -1,0 +1,20 @@
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrains Mono";
+  font-size: 12;
+}
+
+window#waybar {
+  background: #16191C;
+  color: #AAB2BF;
+}
+
+#workspaces button {
+  padding: 0 5px;
+}
+
+window#waybar.urgent {
+  background: #f5c2e7;
+  color: #111111;
+}
