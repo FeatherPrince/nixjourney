@@ -9,7 +9,7 @@
 
 {
 	imports = [
-	../../Profiles/profilePlasma/modulePlasma.nix
+	../../Profiles/profileHyprland/moduleHyprland.nix
 	# ../../Profiles/profileBudgie/moduleBudgie.nix
 	# ../../Profiles/profileCosmic/moduleCosmic.nix
 	# include NixOS-WSL modules
