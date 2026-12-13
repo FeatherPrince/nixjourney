@@ -33,6 +33,18 @@
     x11.enable = true;
   };
 
+  # Dark theme for GTK (libadwaita included) and Qt apps
+  gtk = {
+    enable = true;
+    colorScheme = "dark";
+  };
+
+  qt = {
+    enable = true;
+    platformTheme.name = "adwaita";
+    style.name = "adwaita-dark";
+  };
+
   programs.git = {
     enable = true;
     package = pkgs.git.override { withLibsecret = true; };
