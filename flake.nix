@@ -3,6 +3,9 @@
   # before creating a new configuration run 'nix flake check --impure' in the flake directory
   inputs = {
     nixpkgs      = { url = "github:nixos/nixpkgs?ref=nixos-unstable"; };
+    # Floorp was dropped from nixpkgs on 2026-11-27. Pin the last revision that
+    # still ships floorp-bin so modulePkgs.nix keeps working.
+    nixpkgs-floorp = { url = "github:nixos/nixpkgs/84ac67981fdfac7214f4d0e84d37c0697a438af0"; };
     sops-nix     = { url = "github:Mic92/sops-nix";                       inputs.nixpkgs.follows = "nixpkgs"; };
     home-manager = { url = "github:nix-community/home-manager";           inputs.nixpkgs.follows = "nixpkgs"; };
     nixvim       = { url = "github:nix-community/nixvim";                 inputs.nixpkgs.follows = "nixpkgs"; };
@@ -14,6 +17,7 @@
     hyprcursor   = { url = "github:hyprwm/hyprcursor";                    inputs.nixpkgs.follows = "nixpkgs"; };
     hyprlock     = { url = "github:hyprwm/hyprlock";                      inputs.nixpkgs.follows = "nixpkgs"; };
     hypriv       = { url = "github:hyprwm/hypriv";                        inputs.nixpkgs.follows = "nixpkgs"; };
+    strata       = { url = "github:lgse/strata";                          inputs.nixpkgs.follows = "nixpkgs"; };
   };
 
   outputs = inputs@{ self, nixpkgs, ... }:
