@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "llama-swap": {
+        "type": "remote",
+        "url": "http://localhost:8080"
+      }
+    }
+  }
+}
