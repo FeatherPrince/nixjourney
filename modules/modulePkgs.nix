@@ -18,6 +18,26 @@ let
 			'';
 		});
 	};
+
+	# Strata disables RAR by default; turning it on pulls in the unfree unrar
+	# license. Instantiate it with this system's pkgs (which allow unfree)
+	# instead of the flake's legacyPackages, which refuses to evaluate it.
+	strataWithRar = pkgs.callPackage "${inputs.strata}/package.nix" {
+		rarSupport = true;
+		buildCommit = inputs.strata.shortRev or inputs.strata.dirtyShortRev or null;
+	};
+
+	# Floorp normally renders on the discrete RX 9060 XT, which has to compete
+	# with llama-swap for the 16 GB of VRAM. DRI_PRIME points Mesa at the
+	# Radeon 610M iGPU instead (0000:0f:00.0 -> renderD129), so the browser and
+	# its VA-API decode stay off the card the models live on.
+	floorpPkg = inputs.nixpkgs-floorp.legacyPackages.${pkgs.system}.floorp-bin;
+	floorpIGpu = pkgs.symlinkJoin {
+		name = "floorp-igpu-${floorpPkg.version}";
+		paths = [ floorpPkg ];
+		nativeBuildInputs = [ pkgs.makeWrapper ];
+		postBuild = "wrapProgram $out/bin/floorp --set DRI_PRIME pci-0000_0f_00_0";
+	};
 in
 {
 	programs.firefox.enable = true;
@@ -35,6 +55,7 @@ in
 	#######
 	# kbd
 	inputs.hypriv.packages.${pkgs.system}.default
+	rar
 	handlr-regex          # mime edit
 	desktop-file-utils    #
 	xdg-utils             #
@@ -67,7 +88,7 @@ in
 	SDL2                  #
 	file                  # displays file properties
 	ffmpeg                # image and video manipulation
-	# appimage-run	        # allows running appimages
+	# appimage-run	        # allows running appimages # appimages are stored in
 	(pkgs.appimage-run.override { extraPkgs = pkgs: [ pkgs.libgpg-error pkgs.SDL2 pkgs.openal ]; }) # adds missing dependency when launching an app through appimage-run
 	bat				            # drop in cat replacement
 	eza			    	        # modern ls replacement and extension
@@ -152,7 +173,7 @@ in
 	firefox              # gui web browser
 	# brave                # gui web browser
 	brave-origin         # gui web browser
-	floorp-bin           # gui web browser
+	floorpIGpu            # gui web browser (pinned: removed from nixpkgs)
 	# ungoogled-chromium   # gui web browser
 	ladybird           # gui web browser
 	# wezterm            # terminal emulator
@@ -184,7 +205,9 @@ in
 	# wireshark
 	# pcmanfm            # file manager
 	# pcmanfm-qt         # file manager
-	thunar               # file manager; file search is INSTANT, pretty neat
+	# thunar             # file manager; file search is INSTANT, pretty neat
+	strataWithRar # file manager with RAR support
+
 	# keepass
 	# keepassxc
 
