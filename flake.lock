@@ -131,17 +131,18 @@
         "crane": "crane",
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
+        "kmscon-upstream": "kmscon-upstream",
         "nixpkgs": [
           "nixpkgs"
         ],
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797065457,
-        "narHash": "sha256-u9kTqWlbUrHdi/qwEp2+iMcmJsEhSw79CnUDdCF50nc=",
+        "lastModified": 1797153536,
+        "narHash": "sha256-+V4LTUm8PmJL7NSTWmfJHu1sk/tc/ckRkWSbP00tktU=",
         "ref": "refs/heads/main",
-        "rev": "35cfff6f77af4af4f3eed4501d0b4312512b4d43",
-        "revCount": 229,
+        "rev": "daf998f1059831b6e2fb681333dfd4953b6d2864",
+        "revCount": 232,
         "type": "git",
         "url": "https://codeberg.org/wvhulle/bootvine"
       },
@@ -230,11 +231,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797038586,
-        "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
+        "lastModified": 1797138132,
+        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
+        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
         "type": "github"
       },
       "original": {
@@ -507,11 +508,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1797015417,
-        "narHash": "sha256-IxCXW1gdMJKA6RfHUS5aHzsKx0jt8Kcc/Thq630Tqq4=",
+        "lastModified": 1797161712,
+        "narHash": "sha256-f8qysEYJfNh2homjp3tkylrc+APOBb4gRmPeItohm8Y=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "9728a2f9a925dd06e74503be9fd74493eb39cafe",
+        "rev": "f88fc869a4394e0f2901cc720c390eb6d73329b5",
         "type": "github"
       },
       "original": {
@@ -1423,6 +1424,22 @@
         "type": "github"
       }
     },
+    "kmscon-upstream": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797022337,
+        "narHash": "sha256-y5XXc77IWSUbZVwwfreYki71xsVl6WduIGmaq9j2RvU=",
+        "owner": "kmscon",
+        "repo": "kmscon",
+        "rev": "8f6af4273d01b77ca3b5b955118cd75bf2ea36ce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kmscon",
+        "repo": "kmscon",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796840808,
@@ -1565,11 +1582,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796969579,
-        "narHash": "sha256-TRt6RGtzSmdai3eXRaNOAaXf1B6x0RajbpHvuaGcbA4=",
+        "lastModified": 1797136928,
+        "narHash": "sha256-ml+JDcDEY6yiJ0BXOwwLrC3YjPwkDRhkgSTWO+5n/Yg=",
         "owner": "lgse",
         "repo": "strata",
-        "rev": "ec418e0ddc66f4c340c1471a5f7f1651f3b7e3a0",
+        "rev": "fd751be7418cd1e0caa680a0efa820a26dca7656",
         "type": "github"
       },
       "original": {
