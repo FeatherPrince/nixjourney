@@ -30,8 +30,14 @@
 			# "eriktonon/qwen3-coder-uncensored:30b"
 			# "ripple-preview:65b"
 			# "hf.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Qwen4-35B-A3B-Uncensored-AD-IQ2_XS.gguf"
+			# "hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Nanbeige4.3-3B-BF16.gguf"
+			# "hf.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF:BF16"
 		];
-
+		  # model sources
+		  # https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
+			# https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF
+			# https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B
+			# https://huggingface.co/abenzerps/Inkling-2-Mini-GSQ-RCO-GGUF
 		# OPTIONAL: Enable GPU acceleration (Uncomment the one you need)
 		# package = pkgs.ollama;
 		# package = pkgs.ollama-cpu;

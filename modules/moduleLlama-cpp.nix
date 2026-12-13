@@ -1,52 +1,59 @@
 { config, lib, pkgs, ... }:
 
+let
+	# ROCm build; llama-swap launches/stops it on demand instead of running a
+	# permanently loaded server from boot.
+	llama-server = lib.getExe' pkgs.llama-cpp-rocm "llama-server";
+in
 {
-	# a system wide service that starts before any user has logged in which prevents some race conditions from occuring, like when an app is launched before a user service had time to launch
-	# services.nextjs-llama-cpp-llm-ui.enable = true;
-	# users.users.llama-cpp.extraGroups = [ "video" "render" ]; # this is important, this gives llama-cpp relevant permissions to use the gpu
 	environment.systemPackages = [ pkgs.llama-cpp-rocm ];
-	services.llama-swap.enable = true;
-	services.llama-cpp = {
-		# settings.host = "127.0.0.1";
-		# settings.port = 8080;
-		openFirewall = true;
+
+	services.llama-swap = {
 		enable = true;
-
-		# OPTIONAL: Enable GPU acceleration (Uncomment the one you need)
-		#
-		# package = pkgs.llama-cpp;
-		# package = pkgs.llama-cpp-cpu;
-		# package = pkgs.llama-cpp-vulkan; # seems to just work fine
-		package = pkgs.llama-cpp-rocm;
-		# package = pkgs.llama-cpp-cuda;
-
-		# user = "llama-cpp";
-		# group = config.services.llama-cpp.user;
 		settings = {
-      # host = "0.0.0.0";          # Allow access from localhost and your local network
-      port = 10080;
-      # model = "/var/lib/llama-cpp/models/Ternary-Bonsai-2-27B-PQ2_0.gguf";
-      # model = "/var/lib/llama-cpp/models/Ternary-Bonsai-2-27B-PQ2_0.gguf";
-      "n-gpu-layers" = 999;      # Offload all layers to your AMD GPU (equivalent to -ngl 999)
-      "ctx-size" = 32768;        # Context size (lower → freed VRAM + faster tokens/s)         32768 16384 8192
-      "n-threads" = 16;          # all logical threads on the 9700X
-      # llama serve --agent -hf prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0
+			# Unload a model 5 minutes (300 s) after its last request.
+			# 0 = never unload; per-model `ttl` overrides this.
+			globalTTL = 300;
+
+			# PrismML Ternary-Bonsai 2.5 (27B, Q2_0 ternary). The GGUF ships its
+			# own MTP layers, so draft-mtp works without a separate draft model.
+			models."ternary-bonsai-27b" = {
+				env = [ "HIP_VISIBLE_DEVICES=0" "ROCR_VISIBLE_DEVICES=0" ];
+				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf -ngl 999 -c 32768 -t 16 --spec-type draft-mtp --spec-draft-n-max 2 --no-webui";
+			};
+
+			models."qwen4-35b-a3b" = {
+				# Only the discrete RX 9060 XT; hide the 610M iGPU.
+				env = [ "HIP_VISIBLE_DEVICES=0" "ROCR_VISIBLE_DEVICES=0" ];
+				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --ple /var/lib/llama-models/Qwen4-35B-A3B-ngram-BF16.gguf -ngl 999 -c 32768 -ub 512 -np 1 -t 8 --alias qwen4-35b-a3b --jinja --reasoning-effort high -fa auto --spec-type draft-mtp --spec-draft-n-max 2 --no-webui";
+			};
 		};
 	};
 
-	systemd.services.llama-cpp = {
-		after = [ "systemd-udevd.service" "multi-user.target" ];
-		wants = [ "systemd-udevd.service" ];
+	# Model storage shared with llama-swap. Root-owned so models can't be
+	# modified in place by unprivileged processes; llama-swap's dynamic user
+	# reads them through the world-readable bits (0755 dir / 0644 files).
+	systemd.tmpfiles.rules = [ "d /var/lib/llama-models 0755 root root -" ];
 
-		serviceConfig = {
-			# The AMDGPU driver takes a few seconds to load firmware at boot.
-			# This 10-second delay guarantees the GPU is fully initialized
-			# before llama-cpp tries to probe it.
-			ExecStartPre = "${pkgs.coreutils}/bin/sleep 10";
-			# Do NOT add a custom ExecStart here. services.llama-cpp already builds
-			# one from `package` + `settings`. A custom one merges into *multiple*
-			# ExecStart= lines and the module-generated (foreground) one runs first,
-			# blocking the rest — so it never takes effect.
-		};
-	};
+	# The old always-on server. Kept for reference: services.llama-cpp starts
+	# llama-server once and never unloads it, so an idle model could never be
+	# released. llama-swap now owns the process and stops it after the TTL.
+	#
+	# services.llama-cpp = {
+	# 	openFirewall = true;
+	# 	enable = true;
+	# 	package = pkgs.llama-cpp-rocm;
+	# 	settings = {
+	# 		port = 10080;
+	# 		"n-gpu-layers" = 999;
+	# 		"ctx-size" = 32768;
+	# 		"n-threads" = 16;
+	# 	};
+	# };
+	#
+	# systemd.services.llama-cpp = {
+	# 	after = [ "systemd-udevd.service" "multi-user.target" ];
+	# 	wants = [ "systemd-udevd.service" ];
+	# 	serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/sleep 10";
+	# };
 }

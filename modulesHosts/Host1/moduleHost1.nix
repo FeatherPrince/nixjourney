@@ -23,8 +23,8 @@
 	# ./modules/moduleNextcloud.nix
 	./hardware-configuration.nix
 	# ../../modules/moduleJellyfin.nix
-	# ../../modules/moduleLlama-cpp.nix
-	../../modules/moduleOllama.nix
+	../../modules/moduleLlama-cpp.nix
+	# ../../modules/moduleOllama.nix
 	../../modules/printer.nix
 	../../modules/moduleOpenTabletDriver.nix
 	../../modules/modulePkgs.nix
