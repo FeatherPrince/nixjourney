@@ -3,11 +3,11 @@
 {
 	# services.displayManager.ly.enable = true;
 	# environment.sessionVariables.NIXOS_OZONE_WL = "1"; # not used because it's already in the config
-	services.displayManager.dms-greeter.compositor.name = "hyprland";
-	services.displayManager.dms-greeter.enable = true;
-	programs.dms-shell.systemd.enable = true;
-	programs.dms-shell.enable = true;
-	programs.dms-shell.systemd.restartIfChanged = true;
+	services.displayManager.dux-greeter.compositor.name = "hyprland";
+	services.displayManager.dux-greeter.enable = true;
+	programs.dux-shell.systemd.enable = true;
+	programs.dux-shell.enable = true;
+	programs.dux-shell.systemd.restartIfChanged = true;
 
 	programs.iio-hyprland.enable = true;
 	programs.hyprland.enable = true;
@@ -20,6 +20,15 @@
 	xdg.portal.wlr.enable = true;
 	xdg.portal.enable = true;
 	# xdgOpenUsePortal = true;
+
+	i18n.inputMethod = {
+		type = "fcitx5";
+		enable = true;
+		fcitx5.addons = with pkgs; [
+			fcitx5-mozc
+			fcitx5-gtk
+		];
+	};
 
 	# services.hyprlauncher.enable = true;
 	environment.systemPackages = with pkgs; [
@@ -35,6 +44,7 @@
 		hyprcursor
 		hyprlauncher
 		hyprshot
+		kdePackages.dolphin
 	];
 	# wayland.windowManager.hyprland.settings = {
 	#
@@ -47,8 +57,8 @@
 
 
 		# This creates a symlink at ~/.config/hypr/hyprland.lua
-		xdg.configFile."hypr/hyprland.lua".source = ../configs/hyprland.lua;
-		# xdg.configFile."hypr/hyprlauncher.conf".source = ./configs/hyprlauncher.conf;
+		xdg.configFile."hypr/hyprland.lua".source = ../../configs/hyprland.lua;
+		# xdg.configFile."hypr/hyprlauncher.conf".source = ../../configs/hyprlauncher.conf;
 
 		# You can even do it for the whole folder
 		#	xdg.configFile."waybar".source = ./configs/waybar-folder;
