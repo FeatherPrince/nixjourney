@@ -60,6 +60,12 @@ https://exten.pages.dev/nzb/index.json
 -->
 
 
+# Notes about the configuration
+use either 
+`xdg.configFile.<name>.source`
+or
+`programs.<name>enable`
+don't use both for the same program because it conflicts
 # Architecting the server
 connection types
 - host   - from host machine

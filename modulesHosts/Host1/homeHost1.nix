@@ -113,20 +113,24 @@
          models = {
            "Ternary-Bonsai-2.5-27b" = {
              name = "Ternary Bonsai 2.5 27B";
-             limit = { context = 32768; output = 8192; };
+             limit = { context = 32768; input = 32768; output = 8192; };
            };
            "qwen4-35b-a3b-ISTA-DASLab" = {
              name = "Qwen4 35B A3B (ISTA-DASLab)";
-             limit = { context = 32768; output = 8192; };
+             limit = { context = 32768; input = 32768; output = 8192; };
            };
            "qwen4-35b-a3b-ora" = {
              name = "Qwen4 35B A3B (ora)";
-             limit = { context = 65536; output = 8192; };
+             limit = { context = 65536; input = 65536; output = 8192; };
            };
          };
        };
-       model = "llama-swap/qwen4-35b-a3b-ISTA-DASLab";
-       small_model = "llama-swap/qwen4-35b-a3b-ISTA-DASLab";
+       model = "llama-swap/qwen4-35b-a3b-ora";
+       small_model = "llama-swap/qwen4-35b-a3b-ora";
+       # compaction = {
+       #   auto = true;
+       #   reserved = 10000;
+       # };
      };
 	};
 

@@ -37,7 +37,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal     = "kitty"
-local fileManager  = "dolphin"
+local fileManager  = "strata"
 local menu         = "hyprlauncher"
 -- local desktopShell = "wayle shell" -- superseded by dux-shell (started via systemd)
 
@@ -52,9 +52,12 @@ local menu         = "hyprlauncher"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
+    -- Autologin starts this session, so this is the login step: lock before
+    -- anything else launches and wait for the password.
+    hl.exec_cmd("hyprlock")
 --   hl.exec_cmd(desktopShell) -- dux-shell is started by its systemd user service
 --   hl.exec_cmd("nm-applet")
---   hl.exec_cmd("waybar & hyprpaper & firefox")
+    hl.exec_cmd("waybar & hyprpaper")
 end)
 
 
@@ -228,7 +231,7 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "us",
+        kb_layout  = "pl",
         kb_variant = "",
         kb_model   = "",
         kb_options = "",
@@ -273,9 +276,15 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+-- toggle_fullscreen does not exist in Hyprland 0.57.2's Lua API; use the
+-- fullscreen dispatcher with action = "toggle" (mode defaults to "fullscreen").
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 
--- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(hyprshot))
+-- Region screenshot (drag to select). hyprshot needs an explicit -m mode;
+-- without it it only prints help. xdg-user-dir resolves the XDG pictures
+-- directory from ~/.config/user-dirs.dirs, so no path is hardcoded here.
+-- hyprshot also copies the result to the clipboard and sends a notification.
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprshot -m region -o \"$(xdg-user-dir PICTURES)/Screenshots\" -z"))
 
 -- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
@@ -296,6 +305,9 @@ end
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+
+-- App-specific fullscreen rules using window rules
+-- These rules apply floating + fullsize for specific apps
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

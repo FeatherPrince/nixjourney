@@ -89,13 +89,24 @@
 				layer = "top";
 				position = "top";
 				height = 30;
-				modules-left = [ "sway/workspaces" "sway/mode" "wlr/taskbar" ];
+				modules-left = [ "hyprland/workspaces" "sway/mode" "wlr/taskbar" ];
 				modules-center = [ "sway/window" "custom/hello-from-waybar" ];
 				modules-right = [ "mpd" "custom/mymodule#with-css-id" "temperature" ];
 
-				"sway/workspaces" = {
-					disable-scroll = true;
+				# Hyprland workspaces module (waybar 0.16.0). Only keys honored by
+				# this version are used; note "disable-scroll" and "on-click" are
+				# NOT read by hyprland/workspaces in 0.16.0 (buttons are clickable
+				# by default). Verified against src/modules/hyprland/{workspaces,workspace}.cpp
+				# at tag 0.16.0.
+				"hyprland/workspaces" = {
 					all-outputs = true;
+					show-special = true;
+					tooltips = true;
+					format-icons = {
+						"active" = "●";
+						"special" = "◆";
+						"default" = "○";
+					};
 				};
 				"custom/hello-from-waybar" = {
 					format = "hello {}";
@@ -109,12 +120,12 @@
 		# Waybar style.css via xdg.configFile (from nixjourney configs folder)
 		# Module is at Profiles/profileHyprland/moduleHyprland.nix,
 		# so ../../ goes to nixjourney/ then configs/waybar/style.css
-		xdg.configFile."waybar/style.css" = {
-			source = ../../configs/waybar/style.css;
-			force = true;
-		};
+		# xdg.configFile."waybar/style.css" = {
+		# 	source = ../../configs/waybar/style.css;
+		# 	force = true;
+		# };
 
-		xdg.configFile."waybar".source = ../../configs/waybar/config.json;
+		# xdg.configFile."waybar".source = ../../configs/waybar/config.json;
 		# services.wayle.enable = true;
 		# services.wayle.autoInstallDependencies = true;
 	};
