@@ -123,6 +123,10 @@
              name = "Qwen4 35B A3B (ora)";
              limit = { context = 65536; input = 65536; output = 8192; };
            };
+           "swift-qwen4-35b-a3b" = {
+             name = "Qwen4 35B A3B - Swift";
+             limit = { context = 32768; input = 32768; output = 8192; };
+           };
          };
        };
        model = "llama-swap/qwen4-35b-a3b-ora";

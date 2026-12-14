@@ -29,6 +29,16 @@ in
 				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --ple /var/lib/llama-models/Qwen4-35B-A3B-ngram-BF16.gguf -ngl 999 -c 32768 -ub 512 -np 1 -t 8 --alias qwen4-35b-a3b --jinja --reasoning-effort high -fa auto --spec-type draft-mtp --spec-draft-n-max 2 --no-webui";
 			};
 
+			models."swift-qwen4-35b-a3b"= { # https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF
+				env = [ "HIP_VISIBLE_DEVICES=0" "ROCR_VISIBLE_DEVICES=0" ];
+				# Swift is a reasoning-efficient finetune of the same base, so it
+				# reuses the n-gram table already downloaded for the ISTA model
+				# instead of pulling the 41 GB shard 2 bundled in its repo. Only
+				# shard 1 needs to be downloaded. Settings follow the model card:
+				# xhigh reasoning effort and MTP with 3 draft tokens.
+				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --ple /var/lib/llama-models/Qwen4-35B-A3B-ngram-BF16.gguf -ngl 999 -c 32768 -ub 512 -np 1 -t 8 --alias swift-qwen4-35b-a3b --jinja --reasoning-effort xhigh -fa on --spec-type draft-mtp --spec-draft-n-max 3 --no-webui";
+			};
+
 			models."qwen4-35b-a3b-ora" = { # https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF
 				env = [ "HIP_VISIBLE_DEVICES=0" "ROCR_VISIBLE_DEVICES=0" ];
 				# --mmproj enables vision (image input); the projector comes from
@@ -38,13 +48,8 @@ in
 				# q8_0 KV cache for a 64K context, and the card's sampling params
 				# (thinking on; for thinking off use --reasoning off --temp 0.7
 				# --top-p 0.8 --presence-penalty 1.5 instead).
-				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf --mmproj /var/lib/llama-models/mmproj-Qwen4-35B-A3B-BF16.gguf -ngl 999 -c 65536 -t 8 -fa on -ctk q8_0 -ctv q8_0 --spec-type draft-mtp --lazy-mode off --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --alias qwen4-35b-a3b-ora --no-webui";
+				cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf --mmproj /var/lib/llama-models/mmproj-Qwen4-35B-A3B-BF16.gguf -ngl 999 -c 65536 -t 8 -fa on -ctk q8_0 -ctv q8_0 --spec-type draft-mtp --lazy-mode off --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --alias qwen4-35b-a3b-ora --no-webui -np 1";
 			};
-
-			# models."qwen4-35b-a3b-ISTA-DASLab" = { # https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
-			# 	env = [ "HIP_VISIBLE_DEVICES=0" "ROCR_VISIBLE_DEVICES=0" ];
-			# 	cmd = "${llama-server} --port \${PORT} -m /var/lib/llama-models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --ple /var/lib/llama-models/Qwen4-35B-A3B-ngram-BF16.gguf -ngl 999 -c 32768 -ub 512 -np 1 -t 8 --alias qwen4-35b-a3b --jinja --reasoning-effort high -fa auto --spec-type draft-mtp --spec-draft-n-max 2 --no-webui";
-			# };
 		};
 	};
 
