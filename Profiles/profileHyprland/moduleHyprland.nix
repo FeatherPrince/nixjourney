@@ -89,8 +89,8 @@
 				layer = "top";
 				position = "top";
 				height = 30;
-				modules-left = [ "hyprland/workspaces" "sway/mode" "wlr/taskbar" ];
-				modules-center = [ "sway/window" "custom/hello-from-waybar" ];
+				modules-left = [ "hyprland/workspaces" "hyprland/window" "sway/mode" "wlr/taskbar" ];
+				modules-center = [ "custom/hello-from-waybar" ];
 				modules-right = [ "custom/mymodule#with-css-id" "temperature" ];
 
 				# Hyprland workspaces module (waybar 0.16.0). Only keys honored by
@@ -115,6 +115,12 @@
 						"special" = "◆";
 						"default" = "○";
 					};
+				};
+				# Title of the focused window, shown directly after the workspaces.
+				"hyprland/window" = {
+					format = "{title}";
+					max-length = 60;
+					separate-outputs = true;
 				};
 				"custom/hello-from-waybar" = {
 					format = "hello {}";

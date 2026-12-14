@@ -3,7 +3,8 @@
   "position": "top",
   "height": 30,
   "modules-left": [
-    "hyprland/workspaces"
+    "hyprland/workspaces",
+    "hyprland/window"
   ],
   "hyprland/workspaces": {
     "all-outputs": true,
@@ -18,8 +19,11 @@
       "default": "○"
     }
   },
-  "modules-center": [
-    "sway/window"
-  ],
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 60,
+    "separate-outputs": true
+  },
+  "modules-center": [],
   "modules-right": []
 }
