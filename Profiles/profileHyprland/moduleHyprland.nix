@@ -91,17 +91,25 @@
 				height = 30;
 				modules-left = [ "hyprland/workspaces" "sway/mode" "wlr/taskbar" ];
 				modules-center = [ "sway/window" "custom/hello-from-waybar" ];
-				modules-right = [ "mpd" "custom/mymodule#with-css-id" "temperature" ];
+				modules-right = [ "custom/mymodule#with-css-id" "temperature" ];
 
 				# Hyprland workspaces module (waybar 0.16.0). Only keys honored by
 				# this version are used; note "disable-scroll" and "on-click" are
 				# NOT read by hyprland/workspaces in 0.16.0 (buttons are clickable
 				# by default). Verified against src/modules/hyprland/{workspaces,workspace}.cpp
 				# at tag 0.16.0.
+				#
+				# "tooltips" must be an object of format strings, not a boolean:
+				# parseConfig() calls getMemberNames() on it and a bool makes
+				# waybar disable the whole module. Tooltips themselves are on by
+				# default ("tooltip" = true in AModule).
 				"hyprland/workspaces" = {
 					all-outputs = true;
 					show-special = true;
-					tooltips = true;
+					tooltips = {
+						"default" = "{name}";
+						"empty" = "{name} (empty)";
+					};
 					format-icons = {
 						"active" = "●";
 						"special" = "◆";

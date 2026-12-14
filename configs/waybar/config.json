@@ -3,12 +3,23 @@
   "position": "top",
   "height": 30,
   "modules-left": [
-    "sway/workspaces"
+    "hyprland/workspaces"
   ],
+  "hyprland/workspaces": {
+    "all-outputs": true,
+    "show-special": true,
+    "tooltips": {
+      "default": "{name}",
+      "empty": "{name} (empty)"
+    },
+    "format-icons": {
+      "active": "●",
+      "special": "◆",
+      "default": "○"
+    }
+  },
   "modules-center": [
     "sway/window"
   ],
-  "modules-right": [
-    "mpd"
-  ]
+  "modules-right": []
 }
